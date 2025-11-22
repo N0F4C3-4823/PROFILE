@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Saumitra Kulkarni - Cyber Security Portfolio</title>
+    <!-- Chosen Palette: "Cyber-Corporate Dark" (Base: slate-900, Content: slate-800, Text: gray-300/white, Accent: cyan-400) -->
+    <!-- Enhancements: Added IntersectionObserver for scroll animations, dynamic background, and the requested experience entry. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* slate-900 */
+            color: #D1D5DB; /* gray-300 */
+            overflow-x: hidden;
+        }
+
+        /* --- Animated Cyber Background --- */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+            overflow: hidden;
+        }
+        .cyber-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: grid-move 20s linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* --- Header Transition --- */
+        #header {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        #header.scroll-down {
+            transform: translateY(-100%);
+        }
+
+        /* --- Animations (Reveal on Scroll) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Component Styling --- */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #22D3EE;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #22D3EE;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: #22D3EE;
+            animation: blink 0.8s infinite;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Timeline Styling */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 2.5rem;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #1E293B;
+            border: 3px solid #22D3EE;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 7px;
+            top: 22px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #22D3EE 0%, #334155 100%);
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line { display: none; }
+        .timeline-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            transition: all 0.4s ease;
+        }
+        .timeline-item:hover .timeline-card {
+            border-color: #22D3EE;
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px -5px rgba(34, 211, 238, 0.15);
+        }
+        .timeline-item:hover .timeline-marker {
+            background-color: #22D3EE;
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.8);
+        }
+
+        /* Skill & Project Cards */
+        .skill-card, .project-card, .cert-card, .rec-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .skill-card:hover, .project-card:hover, .cert-card:hover, .rec-card:hover {
+            border-color: #22D3EE;
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px -10px rgba(34, 211, 238, 0.15);
+        }
+        
+        /* Button Hover Glow */
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-900">
+
+    <!-- Background Effect -->
+    <div class="cyber-bg">
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20 bg-slate-900/90 backdrop-blur-md border-b border-white/5">
+            <div class="text-2xl font-bold text-white tracking-tight">
+                Saumitra <span class="text-cyan-400">Kulkarni</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-sm uppercase tracking-wider font-semibold text-gray-300 active" data-section="home">Home</a>
+                <a href="#experience" class="nav-link text-sm uppercase tracking-wider font-semibold text-gray-300" data-section="experience">Experience</a>
+                <a href="#skills" class="nav-link text-sm uppercase tracking-wider font-semibold text-gray-300" data-section="skills">Skills</a>
+                <a href="#projects" class="nav-link text-sm uppercase tracking-wider font-semibold text-gray-300" data-section="projects">Projects</a>
+                <a href="#certifications" class="nav-link text-sm uppercase tracking-wider font-semibold text-gray-300" data-section="certifications">Awards</a>
+                <a href="#contact" class="nav-link text-sm uppercase tracking-wider font-semibold text-gray-300" data-section="contact">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-white focus:outline-none p-2 rounded-md hover:bg-white/10">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 absolute top-20 left-0 right-0 border-b border-white/10 shadow-2xl">
+            <a href="#home" class="nav-link block text-center py-4 text-base font-medium text-gray-300 border-b border-white/5 hover:bg-white/5" data-section="home">Home</a>
+            <a href="#experience" class="nav-link block text-center py-4 text-base font-medium text-gray-300 border-b border-white/5 hover:bg-white/5" data-section="experience">Experience</a>
+            <a href="#skills" class="nav-link block text-center py-4 text-base font-medium text-gray-300 border-b border-white/5 hover:bg-white/5" data-section="skills">Skills</a>
+            <a href="#projects" class="nav-link block text-center py-4 text-base font-medium text-gray-300 border-b border-white/5 hover:bg-white/5" data-section="projects">Projects</a>
+            <a href="#certifications" class="nav-link block text-center py-4 text-base font-medium text-gray-300 border-b border-white/5 hover:bg-white/5" data-section="certifications">Certifications</a>
+            <a href="#contact" class="nav-link block text-center py-4 text-base font-medium text-gray-300 hover:bg-white/5" data-section="contact">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Section 1: Hero (Home) -->
+        <section id="home" class="relative pt-20 h-screen min-h-[700px] flex items-center overflow-hidden">
+            <!-- Decorative glow behind text -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center md:text-left reveal active">
+                    <div class="inline-block mb-4 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-sm font-medium tracking-wide">
+                        Available for Remote Roles (US/UK/Global)
+                    </div>
+                    <h1 class="text-5xl md:text-8xl font-extrabold text-white leading-tight tracking-tight mb-6">
+                        Saumitra <br class="hidden md:block" /> Kulkarni
+                    </h1>
+                    <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 h-16 flex items-center justify-center md:justify-start">
+                        <span id="typewriter-text"></span><span class="typewriter-cursor"></span>
+                    </h2>
+                    <p class="mt-6 text-lg md:text-xl text-gray-400 max-w-3xl mx-auto md:mx-0 leading-relaxed">
+                        Hands-on Red Teamer and penetration tester with expertise in WAPT, NPT, Wi-Fi, API, and mobile security. Specializing in stealth operations, real-world gap identification, and advanced simulation across digital and physical domains.
+                    </p>
+                    <div class="mt-12 flex flex-col sm:flex-row justify-center md:justify-start gap-5">
+                        <a href="https://www.linkedin.com/in/ehsaumitrakulkarni/" target="_blank" rel="noopener noreferrer" class="btn-glow inline-flex items-center justify-center bg-cyan-600 text-white font-bold py-4 px-10 rounded-lg text-lg transition duration-300 hover:bg-cyan-500">
+                            <span>View LinkedIn</span>
+                            <svg class="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="#contact" class="btn-glow inline-flex items-center justify-center bg-slate-800 border border-slate-600 text-white font-bold py-4 px-10 rounded-lg text-lg hover:bg-slate-700 transition duration-300">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Professional Experience -->
+        <section id="experience" class="py-24 relative">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                        Professional <span class="text-cyan-400">Experience</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        A timeline of offensive security roles, red team operations, and strategic assessments.
+                    </p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative">
+                        <!-- Timeline Item 1 -->
+                        <div class="timeline-item reveal">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-card p-8 rounded-xl shadow-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                    <div>
+                                        <h3 class="text-2xl font-bold text-white">Cyber Security Analyst</h3>
+                                        <h4 class="text-lg font-medium text-cyan-400">Audix Technologies</h4>
+                                    </div>
+                                    <span class="mt-2 md:mt-0 inline-block bg-cyan-900/30 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full border border-cyan-500/30">Oct 2024 - Present</span>
+                                </div>
+                                <ul class="list-disc list-outside ml-5 space-y-2 text-gray-300 mb-4">
+                                    <li>Performed comprehensive VAPT for Web, API, Android, iOS, and enterprise networks.</li>
+                                    <li>Conducted advanced Red Team operations, including live physical intrusions.</li>
+                                    <li>Deployed Rubber Ducky payloads, Cobalt Strike beacons, and executed WiFi pivoting.</li>
+                                    <li>Achieved Domain Admin privileges via sophisticated lateral movement techniques.</li>
+                                    <li>Successfully appeared for and passed CERT-IN assessments.</li>
+                                    <li>Built custom AV-evasion payloads using obfuscation and in-memory injection.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="timeline-item reveal">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-card p-8 rounded-xl shadow-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                    <div>
+                                        <h3 class="text-2xl font-bold text-white">Senior Penetration Tester</h3>
+                                        <h4 class="text-lg font-medium text-cyan-400">White Band Associates LLP</h4>
+                                    </div>
+                                    <span class="mt-2 md:mt-0 inline-block bg-cyan-900/30 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full border border-cyan-500/30">Oct 2023 - Oct 2024</span>
+                                </div>
+                                <ul class="list-disc list-outside ml-5 space-y-2 text-gray-300">
+                                    <li>Led a skilled offensive security team across web, network, mobile, APIs, cloud, and physical infrastructure.</li>
+                                    <li>Delivered high-stakes Red Team and VAPT engagements.</li>
+                                    <li>Mentored junior pentesters, streamlined toolchains, and conducted threat modeling.</li>
+                                    <li>Developed custom hardware hacking tools for specialized engagements.</li>
+                                    <li>Delivered 35+ assessments with 100% client satisfaction.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 3 (New) -->
+                        <div class="timeline-item reveal">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-card p-8 rounded-xl shadow-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                    <div>
+                                        <h3 class="text-2xl font-bold text-white">Junior Penetration Tester</h3>
+                                        <h4 class="text-lg font-medium text-cyan-400">White Band Associates LLP</h4>
+                                    </div>
+                                    <span class="mt-2 md:mt-0 inline-block bg-cyan-900/30 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full border border-cyan-500/30">Oct 2022 - Oct 2023</span>
+                                </div>
+                                <p class="text-gray-400 mb-4 italic">
+                                    Assisted in the identification and exploitation of security vulnerabilities across web applications, networks, and systems. Collaborated with senior professionals to enhance security posture.
+                                </p>
+                                <h5 class="text-sm font-bold text-white uppercase tracking-wide mb-2">Key Responsibilities:</h5>
+                                <ul class="list-disc list-outside ml-5 space-y-2 text-gray-300 mb-6">
+                                    <li>Performed web app, network, and infrastructure penetration testing (OWASP, PTES).</li>
+                                    <li>Conducted vulnerability assessments and validated findings manually and via automated tools.</li>
+                                    <li>Documented technical findings with proof-of-concept and remediation guidance.</li>
+                                    <li>Participated in red team simulations and internal security audits.</li>
+                                    <li>Maintained updated knowledge of exploits and offensive techniques.</li>
+                                </ul>
+                                <div class="pt-4 border-t border-slate-700">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">Burp Suite</span>
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">Metasploit</span>
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">Nmap</span>
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">Wireshark</span>
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">Kali Linux</span>
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">Python/Bash</span>
+                                        <span class="px-2 py-1 bg-slate-800 text-cyan-300 text-xs rounded border border-slate-600">OWASP ZAP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Core Skills -->
+        <section id="skills" class="py-24 relative">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                        Core <span class="text-cyan-400">Skills</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        Specialized competencies ranging from adversary simulation to hardware exploitation.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <!-- Skill 1 -->
+                    <div class="skill-card p-8 rounded-xl reveal">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6 border border-cyan-500/20">
+                            <span class="text-3xl">💀</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Red Team Ops</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Executing full-scope attack scenarios to test organizational readiness against real-world threats and persistent adversaries.</p>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="skill-card p-8 rounded-xl reveal">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6 border border-cyan-500/20">
+                            <span class="text-3xl">🌐</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Full Stack VAPT</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Web, API, Mobile, and Network vulnerability assessment. Deep dive into business logic errors and manual exploitation.</p>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="skill-card p-8 rounded-xl reveal">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6 border border-cyan-500/20">
+                            <span class="text-3xl">🕵️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Physical Intrusions</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Covert Ops testing: Social engineering, tailgating, lock bypassing, and badge cloning to test physical perimeters.</p>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="skill-card p-8 rounded-xl reveal">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6 border border-cyan-500/20">
+                            <span class="text-3xl">🏰</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Active Directory</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Kerberoasting, Lateral Movement, GPO Abuse, and Domain Admin escalation within enterprise Windows environments.</p>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="skill-card p-8 rounded-xl reveal">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6 border border-cyan-500/20">
+                            <span class="text-3xl">💉</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Payload Dev</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Creating custom shellcode, obfuscation techniques, and loaders to bypass EDR/AV solutions during engagements.</p>
+                    </div>
+
+                    <!-- Skill 6 -->
+                    <div class="skill-card p-8 rounded-xl reveal">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6 border border-cyan-500/20">
+                            <span class="text-3xl">🔌</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Hardware Hacking</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Leveraging ESP32/ESP8266 for rogue APs, Wi-Fi attacks, and creating physical implants for persistence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Hardware Projects -->
+        <section id="projects" class="py-24 relative">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                        Hardware <span class="text-cyan-400">Projects</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        Custom-built tools for offensive simulations and advanced Red Team operations.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <!-- Project 1 -->
+                    <div class="project-card bg-slate-800/80 p-8 rounded-xl shadow-lg border border-white/5 reveal">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">Stealth USB Desk Lamp</h3>
+                            <span class="text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded text-xs uppercase font-bold">Physical</span>
+                        </div>
+                        <p class="text-cyan-400 font-medium mb-4 text-sm">Wi-Fi HID Attack Platform</p>
+                        <ul class="list-disc list-outside ml-5 space-y-3 text-gray-300">
+                            <li>Covert USB lamp housing an ESP8266 chip.</li>
+                            <li>Spins up a hidden AP to execute remote keystroke injection attacks.</li>
+                            <li>Includes a custom local web panel to trigger payloads on the fly.</li>
+                        </ul>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="project-card bg-slate-800/80 p-8 rounded-xl shadow-lg border border-white/5 reveal">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">PhishX</h3>
+                            <span class="text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded text-xs uppercase font-bold">Wi-Fi</span>
+                        </div>
+                        <p class="text-cyan-400 font-medium mb-4 text-sm">ESP32-Based Weapon</p>
+                        <ul class="list-disc list-outside ml-5 space-y-3 text-gray-300">
+                            <li>Mobile rogue AP deployer with captive portal cloning.</li>
+                            <li>Captures credentials in real-time via a remote admin dashboard.</li>
+                            <li>Used for employee awareness and offensive social engineering.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Certifications & Recognitions -->
+        <section id="certifications" class="py-24 relative">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-white mb-16 reveal">
+                    Awards & <span class="text-cyan-400">Certs</span>
+                </h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-7xl mx-auto mb-24 reveal">
+                    <div class="cert-card bg-slate-800/60 p-6 rounded-lg text-center hover:bg-slate-700/60">
+                        <h4 class="text-xl font-bold text-white mb-1">CPENT</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">EC-Council</p>
+                    </div>
+                    <div class="cert-card bg-slate-800/60 p-6 rounded-lg text-center hover:bg-slate-700/60">
+                        <h4 class="text-xl font-bold text-white mb-1">LPT</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">Master</p>
+                    </div>
+                    <div class="cert-card bg-slate-800/60 p-6 rounded-lg text-center hover:bg-slate-700/60">
+                        <h4 class="text-xl font-bold text-white mb-1">CRTA</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">Cyberwarfare</p>
+                    </div>
+                     <div class="cert-card bg-slate-800/60 p-6 rounded-lg text-center hover:bg-slate-700/60">
+                        <h4 class="text-xl font-bold text-white mb-1">CAPen</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">TheSecOps</p>
+                    </div>
+                     <div class="cert-card bg-slate-800/60 p-6 rounded-lg text-center hover:bg-slate-700/60">
+                        <h4 class="text-xl font-bold text-white mb-1">CMPen</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">TheSecOps</p>
+                    </div>
+                     <div class="cert-card bg-slate-800/60 p-6 rounded-lg text-center hover:bg-slate-700/60">
+                        <h4 class="text-xl font-bold text-white mb-1">CNSP</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">TheSecOps</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto reveal">
+                    <div class="rec-card bg-slate-800/60 p-8 rounded-xl flex items-start gap-5 border-l-4 border-cyan-400">
+                        <div class="text-3xl">🏆</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Hall of Fame</h4>
+                            <p class="text-gray-400 text-sm mt-1">U.S. Department of State</p>
+                        </div>
+                    </div>
+                    <div class="rec-card bg-slate-800/60 p-8 rounded-xl flex items-start gap-5 border-l-4 border-cyan-400">
+                        <div class="text-3xl">🏆</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Hall of Fame</h4>
+                            <p class="text-gray-400 text-sm mt-1">Inflectra</p>
+                        </div>
+                    </div>
+                    <div class="rec-card bg-slate-800/60 p-8 rounded-xl flex items-start gap-5 border-l-4 border-cyan-400">
+                        <div class="text-3xl">🎤</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Speaker</h4>
+                            <p class="text-gray-400 text-sm mt-1">Multiple Hacker Meets</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Contact -->
+        <section id="contact" class="py-24 relative">
+            <div class="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Let's <span class="text-cyan-400">Connect</span>
+                </h2>
+                <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
+                    I am actively seeking new opportunities in the US, UK, and remote global roles. Open to discussing Red Team operations, VAPT projects, and security collaborations.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="mailto:saumitra.kulkarni6176@gmail.com" class="btn-glow group bg-slate-800 border border-slate-600 text-white font-medium py-4 px-8 rounded-xl text-lg transition duration-300 flex items-center justify-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">✉️</span>
+                        Email Me
+                    </a>
+                    <a href="https://www.linkedin.com/in/ehsaumitrakulkarni/" target="_blank" rel="noopener noreferrer" class="btn-glow group bg-cyan-600 text-white font-medium py-4 px-8 rounded-xl text-lg transition duration-300 flex items-center justify-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">💼</span>
+                        LinkedIn
+                    </a>
+                    <a href="tel:+918208408290" class="btn-glow group bg-slate-800 border border-slate-600 text-white font-medium py-4 px-8 rounded-xl text-lg transition duration-300 flex items-center justify-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">📞</span>
+                        +91 8208408290
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-slate-900 border-t border-white/5 relative z-10">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; <span id="footer-year"></span> Saumitra Kulkarni. All rights reserved.</p>
+            <p class="text-sm mt-2">Built with <span class="text-cyan-500">Cyber/Corporate</span> Precision.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="hidden fixed bottom-6 right-6 bg-cyan-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-cyan-500 transition-all duration-300 justify-center items-center text-2xl z-50 hover:-translate-y-1">
+        ↑
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('header');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            const typewriterText = document.getElementById('typewriter-text');
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            // --- Scroll Animation (Intersection Observer) ---
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- Typewriter Effect ---
+            const roles = ["Red Teamer", "Penetration Tester", "Cyber Security Analyst", "Hardware Hacker"];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentRole = roles[roleIndex];
+                let text = '';
+
+                if (isDeleting) {
+                    text = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    text = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                typewriterText.textContent = text;
+
+                let typeSpeed = 100;
+                if (isDeleting) {
+                    typeSpeed /= 2;
+                }
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typeSpeed = 500;
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+            type();
+
+            // --- Smart Header Logic ---
+            let lastScrollTop = 0;
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    header.classList.add('scroll-down');
+                    mobileMenu.classList.add('hidden'); 
+                } else {
+                    header.classList.remove('scroll-down');
+                }
+                
+                // Header Background opacity
+                if (scrollTop > 50) {
+                    header.classList.add('shadow-xl', 'bg-slate-900/95');
+                } else {
+                    header.classList.remove('shadow-xl', 'bg-slate-900/95');
+                    header.classList.add('bg-transparent');
+                }
+
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+
+                if (scrollTop > 300) {
+                    scrollToTopBtn.classList.remove('hidden');
+                    scrollToTopBtn.classList.add('flex');
+                } else {
+                    scrollToTopBtn.classList.add('hidden');
+                    scrollToTopBtn.classList.remove('flex');
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.hash !== "") {
+                        e.preventDefault();
+                        const hash = this.hash;
+                        const targetElement = document.querySelector(hash);
+                        if (targetElement) {
+                            const elementPosition = targetElement.offsetTop;
+                            window.scrollTo({
+                                top: elementPosition,
+                                behavior: 'smooth'
+                            });
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            // Active Link Highlight
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const headerOffset = 200; 
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - headerOffset;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
